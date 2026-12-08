@@ -1,3 +1,4 @@
+import { ShoppingBag } from 'lucide-react'
 import { formatPrice } from '@/lib/products'
 
 export type OrderItem = {
@@ -22,20 +23,32 @@ type OrderHistoryProps = {
 export function OrderHistory({ orders }: OrderHistoryProps) {
   return (
     <section aria-labelledby="order-history-title" className="flex flex-col gap-4">
-      <h2 id="order-history-title" className="text-sm font-semibold tracking-[0.18em]">ЗАХИАЛГЫН ТҮҮХ</h2>
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.2em] text-[#c4d2c8]/60">FIFT GRADE / ORDERS</p>
+          <h2 id="order-history-title" className="mt-1 text-lg font-semibold tracking-[0.08em] text-[#f4f2ed]">ЗАХИАЛГЫН ТҮҮХ</h2>
+        </div>
+        <span className="rounded-full bg-[#314346] px-3 py-1 text-xs text-[#d3dcda]">{orders.length} захиалга</span>
+      </div>
       {orders.length === 0 ? (
-        <p className="text-sm text-[#5f625b]">Одоогоор захиалга алга.</p>
+        <div className="rounded-2xl border border-dashed border-white/15 px-5 py-8 text-center">
+          <ShoppingBag size={21} className="mx-auto text-[#c4d2c8]" aria-hidden="true" />
+          <p className="mt-3 text-sm text-[#d3dcda]/70">Одоогоор захиалга алга.</p>
+          <a href="/" className="mt-4 inline-flex rounded-full bg-[#c4d2c8] px-5 py-2.5 text-xs font-bold tracking-wide text-[#172223] transition-colors hover:bg-white">
+            ДЭЛГҮҮР ҮЗЭХ
+          </a>
+        </div>
       ) : (
-        <ul className="flex flex-col divide-y divide-[#171916]/15 border-y border-[#171916]/15">
+        <ul className="grid gap-3 md:grid-cols-2">
           {orders.map((order) => (
-            <li key={order.id} className="flex flex-col gap-2 py-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <time dateTime={order.created_at} className="text-[#5f625b]">
-                  {new Date(order.created_at).toLocaleDateString('mn-MN')}
+            <li key={order.id} className="flex flex-col gap-3 rounded-2xl bg-black/15 p-4 text-sm">
+              <div className="flex items-center justify-between gap-4">
+                <time dateTime={order.created_at} className="text-xs text-[#c4d2c8]/70">
+                  {new Date(order.created_at).toLocaleDateString('mn-MN', { year: 'numeric', month: 'short', day: 'numeric' })}
                 </time>
-                <span className="font-medium">{formatPrice(order.total_mnt)}</span>
+                <span className="font-semibold text-[#f4f2ed]">{formatPrice(order.total_mnt)}</span>
               </div>
-              <ul className="flex flex-col gap-1 text-[#5f625b]">
+              <ul className="flex flex-col gap-1.5 border-t border-white/10 pt-3 text-[#d3dcda]/80">
                 {order.items.map((item, index) => (
                   <li key={`${item.name}-${item.size}-${index}`}>
                     {item.name} · {item.size}
@@ -43,7 +56,7 @@ export function OrderHistory({ orders }: OrderHistoryProps) {
                   </li>
                 ))}
               </ul>
-              <p className="text-xs text-[#5f625b]">{order.status}</p>
+              <p className="w-fit rounded-full bg-[#c4d2c8]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#c4d2c8]">{order.status}</p>
             </li>
           ))}
         </ul>

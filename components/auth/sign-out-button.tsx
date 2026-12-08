@@ -1,7 +1,6 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { secondaryButtonClass } from '@/components/auth/auth-shell'
 import { createClient } from '@/lib/supabase/client'
 
 export function SignOutButton() {
@@ -14,6 +13,12 @@ export function SignOutButton() {
   }
 
   return (
-    <button type="button" onClick={signOut} className={secondaryButtonClass}>ГАРАХ</button>
+    <button
+      type="button"
+      onClick={signOut}
+      className="inline-flex items-center justify-center rounded-full border border-white/25 px-5 py-3 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-white/10"
+    >
+      ГАРАХ
+    </button>
   )
 }
